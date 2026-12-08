@@ -8,8 +8,22 @@ import Footer from '@/components/Footer';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Oakridge Ward | Sacrament Meeting Planner',
-  description: 'Plan, review, and print Sunday Sacrament Meeting agendas.',
+  title: {
+    default: 'Oakridge Ward | Sacrament Meeting Planner',
+    template: '%s | Oakridge Ward Sacrament Planner',
+  },
+  description:
+    'Plan, review, and print Sunday Sacrament Meeting agendas, hymns, and speaker assignments for Oakridge Ward.',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://vercel.app'
+  ),
+  openGraph: {
+    title: 'Oakridge Ward | Sacrament Meeting Planner',
+    description:
+      'Plan, review, and print Sunday Sacrament Meeting agendas, hymns, and speaker assignments.',
+    siteName: 'Oakridge Ward Sacrament Planner',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
